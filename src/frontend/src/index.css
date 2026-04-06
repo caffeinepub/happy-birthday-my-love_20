@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts are loaded via index.html */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Vintage Parchment & Aged Ink Palette — OKLCH L C H */
+    --background: 0.94 0.03 80; /* warm parchment */
+    --foreground: 0.22 0.025 50; /* dark sepia ink #3D2B1F */
+    --card: 0.92 0.028 78; /* aged cream card */
+    --card-foreground: 0.22 0.025 50;
+    --popover: 0.92 0.028 78;
+    --popover-foreground: 0.22 0.025 50;
+    --primary: 0.68 0.065 68; /* aged parchment button #C4A882 */
+    --primary-foreground: 0.18 0.025 50;
+    --secondary: 0.28 0.04 45; /* dark sepia header #4A3728 */
+    --secondary-foreground: 0.93 0.025 80;
+    --muted: 0.9 0.02 75;
+    --muted-foreground: 0.42 0.035 60; /* medium warm brown */
+    --accent: 0.55 0.065 70; /* aged gold #8B6914 */
+    --accent-foreground: 0.93 0.025 80;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.78 0.04 75; /* warm brown border */
+    --input: 0.78 0.04 75;
+    --ring: 0.55 0.065 70;
+
+    /* Vintage custom tokens */
+    --parchment-outer: 0.18 0.04 40; /* dark wooden desk bg */
+    --parchment-canvas: 0.94 0.03 80; /* main page canvas */
+    --sepia-header: 0.28 0.04 45; /* deep aged sepia header */
+    --aged-gold: 0.55 0.065 70; /* aged gold ornaments #8B6914 */
+    --aged-ink: 0.22 0.025 50; /* dark ink text #3D2B1F */
+    --cream-text: 0.93 0.025 80; /* ivory/cream text */
+    --mid-brown: 0.42 0.035 60; /* medium warm brown */
+    --heart-rose: 0.58 0.1 20; /* warm rose for hearts */
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.94 0.03 80;
+    --sidebar-foreground: 0.22 0.025 50;
+    --sidebar-primary: 0.22 0.025 50;
+    --sidebar-primary-foreground: 0.94 0.03 80;
+    --sidebar-accent: 0.9 0.02 75;
+    --sidebar-accent-foreground: 0.22 0.025 50;
+    --sidebar-border: 0.78 0.04 75;
+    --sidebar-ring: 0.55 0.065 70;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Quattrocento", serif;
+    background-color: oklch(0.18 0.04 40);
+  }
+}
+
+/* Font helpers */
+.font-display {
+  font-family: "Playfair Display", serif;
+}
+
+.font-vintage {
+  font-family: "IM Fell English", serif;
+}
+
+.font-script {
+  font-family: "Dancing Script", cursive;
+}
+
+.font-body {
+  font-family: "Quattrocento", serif;
+}
+
+/* Polaroid card */
+.polaroid {
+  background: oklch(0.96 0.022 82);
+  box-shadow: 0 4px 12px oklch(0.18 0.04 40 / 0.28), 0 1px 4px
+    oklch(0.18 0.04 40 / 0.14);
+  padding: 10px 10px 36px 10px;
+  border-radius: 2px;
+  border: 1px solid oklch(0.72 0.045 72);
+}
+
+/* Section title style — vintage */
+.section-title {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 0.18em;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: oklch(0.55 0.065 70);
+}
+
+/* Vintage ornamental divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: oklch(0.55 0.065 70);
+  font-size: 1rem;
+  opacity: 0.75;
+  user-select: none;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 6rem;
+  background: linear-gradient(to right, transparent, oklch(0.55 0.065 70));
+}
+
+.ornament-divider::after {
+  background: linear-gradient(to left, transparent, oklch(0.55 0.065 70));
+}
+
+/* Lined paper effect for love note */
+.lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    oklch(0.7 0.035 72 / 0.18) 27px,
+    oklch(0.7 0.035 72 / 0.18) 28px
+  );
+  background-size: 100% 28px;
+}
+
+/* Animated entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.8s ease-out forwards;
+}
+
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+/* Heart pulse */
+@keyframes heartPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-heart {
+  animation: heartPulse 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Deckled paper edge — top and bottom of canvas */
+@keyframes flameDance {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.01);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up,
+  .animate-heart {
+    animation: none;
+  }
+}
